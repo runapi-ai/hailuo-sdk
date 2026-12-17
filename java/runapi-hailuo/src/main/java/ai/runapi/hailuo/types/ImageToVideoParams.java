@@ -13,7 +13,6 @@ public final class ImageToVideoParams {
   private final Integer durationSeconds;
   private final String outputResolution;
   private final Boolean promptOptimizer;
-  private final Boolean enableSafetyChecker;
   private final String callbackUrl;
 
   private ImageToVideoParams(Builder builder) {
@@ -24,7 +23,6 @@ public final class ImageToVideoParams {
     this.durationSeconds = builder.durationSeconds;
     this.outputResolution = builder.outputResolution;
     this.promptOptimizer = builder.promptOptimizer;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.callbackUrl = builder.callbackUrl;
   }
 
@@ -48,7 +46,6 @@ public final class ImageToVideoParams {
     raw.put("duration_seconds", HailuoParamUtils.wireValue(durationSeconds));
     raw.put("output_resolution", HailuoParamUtils.wireValue(outputResolution));
     raw.put("prompt_optimizer", HailuoParamUtils.wireValue(promptOptimizer));
-    raw.put("enable_safety_checker", HailuoParamUtils.wireValue(enableSafetyChecker));
     raw.put("callback_url", HailuoParamUtils.wireValue(callbackUrl));
     return HailuoParamUtils.compact(raw);
   }
@@ -64,7 +61,6 @@ public final class ImageToVideoParams {
     private Integer durationSeconds;
     private String outputResolution;
     private Boolean promptOptimizer;
-    private Boolean enableSafetyChecker;
     private String callbackUrl;
 
     private Builder() {}
@@ -115,12 +111,6 @@ public final class ImageToVideoParams {
     /** Sets the prompt optimizer. */
     public Builder promptOptimizer(boolean value) {
       this.promptOptimizer = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

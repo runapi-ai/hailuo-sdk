@@ -10,7 +10,6 @@ public final class TextToVideoParams {
   private final String prompt;
   private final Integer durationSeconds;
   private final Boolean promptOptimizer;
-  private final Boolean enableSafetyChecker;
   private final String callbackUrl;
 
   private TextToVideoParams(Builder builder) {
@@ -18,7 +17,6 @@ public final class TextToVideoParams {
     this.prompt = builder.prompt;
     this.durationSeconds = builder.durationSeconds;
     this.promptOptimizer = builder.promptOptimizer;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.callbackUrl = builder.callbackUrl;
   }
 
@@ -39,7 +37,6 @@ public final class TextToVideoParams {
     raw.put("prompt", HailuoParamUtils.wireValue(prompt));
     raw.put("duration_seconds", HailuoParamUtils.wireValue(durationSeconds));
     raw.put("prompt_optimizer", HailuoParamUtils.wireValue(promptOptimizer));
-    raw.put("enable_safety_checker", HailuoParamUtils.wireValue(enableSafetyChecker));
     raw.put("callback_url", HailuoParamUtils.wireValue(callbackUrl));
     return HailuoParamUtils.compact(raw);
   }
@@ -52,7 +49,6 @@ public final class TextToVideoParams {
     private String prompt;
     private Integer durationSeconds;
     private Boolean promptOptimizer;
-    private Boolean enableSafetyChecker;
     private String callbackUrl;
 
     private Builder() {}
@@ -85,12 +81,6 @@ public final class TextToVideoParams {
     /** Sets the prompt optimizer. */
     public Builder promptOptimizer(boolean value) {
       this.promptOptimizer = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

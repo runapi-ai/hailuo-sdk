@@ -1,5 +1,12 @@
 # Changelog
 
+## [js/v0.5.0](https://github.com/runapi-ai/hailuo-sdk/releases/tag/js%2Fv0.5.0), [go/v0.5.0](https://github.com/runapi-ai/hailuo-sdk/releases/tag/go%2Fv0.5.0) - 2026-12-17
+
+### Removed
+- Remove the retired enable_safety_checker option from request parameter types and comments.
+  Migration: Omit enable_safety_checker from requests; the API silently ignores it for existing callers.
+
+
 ## [python/v0.7.0](https://github.com/runapi-ai/hailuo-sdk/releases/tag/python%2Fv0.7.0) - 2026-11-30
 
 ### Breaking

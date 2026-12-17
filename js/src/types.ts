@@ -49,8 +49,6 @@ export interface HailuoTextToVideoParams extends TaskCommonParams {
   duration_seconds?: HailuoDuration;
   /** Let the model enhance the prompt for better generation results. */
   prompt_optimizer?: boolean;
-  /** Run content safety checks on the generated output. */
-  enable_safety_checker?: boolean;
 }
 
 /**
@@ -76,8 +74,6 @@ export interface HailuoImageToVideoParams extends TaskCommonParams {
   output_resolution?: HailuoImageResolution;
   /** Let the model enhance the prompt. Only supported on 02 generation models. */
   prompt_optimizer?: boolean;
-  /** Run content safety checks on the generated output. */
-  enable_safety_checker?: boolean;
 }
 
 /** Response from task creation containing the task identifier for polling. */
